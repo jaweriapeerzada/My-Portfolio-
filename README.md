@@ -11,6 +11,21 @@ npm run build && npm start   # production
 ```
 Vercel par deploy karte waqt `NEXT_PUBLIC_SITE_URL` Environment Variable mein set karein.
 
+## Deploying to Vercel
+`vercel.json` already sets the framework, install/build commands and security headers;
+`package.json` pins Node 22.x. In the Vercel dashboard:
+
+1. **Add New → Project** → import this GitHub repo.
+2. Framework Preset: **Next.js** (auto-detected). Root Directory: `./`. Leave build/output settings on default.
+3. **Environment Variables** (Production + Preview):
+   - `NEXT_PUBLIC_SITE_URL` = `https://your-domain.com` (no trailing slash)
+   - `NEXT_PUBLIC_WEB3FORMS_KEY` = your Web3Forms access key
+4. **Deploy**. Every push to `main` redeploys; other branches get preview URLs.
+5. **Settings → Domains** → add your domain and set the DNS records Vercel shows.
+   Then make sure `NEXT_PUBLIC_SITE_URL` matches it and **Redeploy** (`NEXT_PUBLIC_*` values are baked in at build time).
+
+CLI alternative: `npm i -g vercel`, then `vercel` (preview) / `vercel --prod`.
+
 ## Structure
 - `app/layout.tsx` — metadata, Open Graph, Twitter, robots, fonts
 - `app/page.tsx` — page ke sections
